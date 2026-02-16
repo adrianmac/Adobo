@@ -37,7 +37,6 @@ const Dashboard = () => {
           </p>
         </div>
       </div>
-
       <div className="mt-8">
         <h3 className="text-xl font-semibold mb-4">Recent Activity</h3>
         <div className="bg-white rounded-lg shadow overflow-hidden">
@@ -55,9 +54,7 @@ const Dashboard = () => {
                   <td className="px-6 py-4 whitespace-nowrap">{ticket.type}</td>
                   <td className="px-6 py-4 whitespace-nowrap">{ticket.subject}</td>
                   <td className="px-6 py-4 whitespace-nowrap">
-                    <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${ticket.status === 'Open' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'}`}>
-                      {ticket.status}
-                    </span>
+                    <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${ticket.status === 'Open' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'}`}>{ticket.status}</span>
                   </td>
                 </tr>
               ))}
@@ -68,5 +65,4 @@ const Dashboard = () => {
     </Layout>
   );
 };
-
 export default Dashboard;
