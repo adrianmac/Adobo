@@ -1,0 +1,25 @@
+services:
+  # Backend Service
+  - type: web
+    name: it-asset-manager-backend
+    env: node
+    plan: free
+    buildCommand: cd it-asset-manager/server && npm install
+    startCommand: cd it-asset-manager/server && node server.js
+    envVars:
+      - key: PORT
+        value: 10000
+
+  # Frontend Service (Static Site)
+  - type: web
+    name: it-asset-manager-frontend
+    env: node
+    plan: free
+    buildCommand: cd it-asset-manager/client && npm install && npm run build
+    startCommand: cd it-asset-manager/client && npm run preview -- --port 4173 --host
+    envVars:
+      - key: VITE_API_URL
+        fromService:
+          type: web
+          name: it-asset-manager-backend
+          property: host
