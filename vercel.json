@@ -1,0 +1,26 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "it-asset-manager/server/server.js",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "it-asset-manager/client/package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "dist"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "it-asset-manager/server/server.js"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "it-asset-manager/client/"
+    }
+  ]
+}

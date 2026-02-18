@@ -43,4 +43,9 @@ app.post('/api/tickets', (req, res) => {
 app.get('/api/billing', (req, res) => res.json(billing));
 app.get('/', (req, res) => res.send('IT Asset Manager API Running'));
 
-app.listen(port, () => console.log(`Server running on port ${port}`));
+// Export for Vercel
+if (require.main === module) {
+    app.listen(port, () => console.log(`Server running on port ${port}`));
+}
+
+module.exports = app;
